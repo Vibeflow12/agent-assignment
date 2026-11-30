@@ -45,5 +45,12 @@ export async function listProjects(): Promise<Project[]> {
 
 // TODO: Delete /data/<id>.json using unlink(). Don't throw if missing.
 export async function deleteProject(id: string): Promise<void> {
-  throw new Error("Not implemented — your turn!");
+  try {
+    await unlink(`data/${id}.json`);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+      throw error;
+    }
+    console.log("ERROR WHILE DELETING FILE: ", error);
+  }
 }
