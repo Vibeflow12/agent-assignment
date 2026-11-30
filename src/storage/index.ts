@@ -30,7 +30,17 @@ export async function loadProject(id: string): Promise<Project | null> {
 
 // TODO: Read all .json files from /data/, parse each, return as array
 export async function listProjects(): Promise<Project[]> {
-  throw new Error("Not implemented — your turn!");
+  const files = await readdir("data");
+
+  const jsonFiles = files.filter((file) => file.endsWith(".json"));
+
+  const projects = await Promise.all(
+    jsonFiles.map(async (file) => {
+      return (await Bun.file(`data/${file}`).json()) as Project;
+    }),
+  );
+
+  return projects;
 }
 
 // TODO: Delete /data/<id>.json using unlink(). Don't throw if missing.
