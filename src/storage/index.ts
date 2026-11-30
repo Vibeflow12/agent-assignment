@@ -18,7 +18,14 @@ export async function saveProject(project: Project): Promise<void> {
 
 // TODO: Read /data/<id>.json using Bun.file(), return null if not found
 export async function loadProject(id: string): Promise<Project | null> {
-  throw new Error("Not implemented — your turn!");
+  const filePath = `data/${id}.json`;
+  const file = Bun.file(filePath);
+
+  if (!(await file.exists())) {
+    return null;
+  }
+
+  return await file.json();
 }
 
 // TODO: Read all .json files from /data/, parse each, return as array
