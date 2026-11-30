@@ -8,11 +8,12 @@ const DATA_DIR = path.join(import.meta.dir, "../../data");
 export function generateId(): string {
   return crypto.randomUUID();
 }
-console.log(generateId());
 
 // TODO: Write project as JSON to /data/<project.id>.json using Bun.write()
 export async function saveProject(project: Project): Promise<void> {
-  throw new Error("Not implemented — your turn!");
+  const filePath = `data/${project.id}.json`;
+
+  await Bun.write(filePath, JSON.stringify(project, null, 2));
 }
 
 // TODO: Read /data/<id>.json using Bun.file(), return null if not found
